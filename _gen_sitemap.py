@@ -120,6 +120,10 @@ for entry in sorted(os.listdir(ROOT)):
     if not os.path.isdir(full): continue
     if entry in SKIP_DIRS or entry.startswith(".") or entry.startswith("_"):
         continue
+    # 문의 남기기 /ask/ (2026-12-03): 전화를 못 받았을 때 문자로 보내는 noindex 페이지 — 사이트맵에 넣지 않는다.
+    # 이 줄이 없으면 아래 '시도 폴더' 규칙이 /ask/ 를 시도처럼 담는다.
+    if entry == "ask":
+        continue
     # 개인정보처리방침 (2026-09-17): 시도 폴더가 아니므로 낮은 우선순위로 따로 넣는다
     if entry == "privacy":
         if os.path.isfile(os.path.join(full, "index.html")):

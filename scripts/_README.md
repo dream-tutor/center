@@ -42,4 +42,5 @@
 
 - `assets/branches.json` 은 기준본(`wstudycenter.com\data\branches.json`) 사본이다. 맞추는 도구는 쌍둥이 저장소 `scripts/sync_branches_from_base.cjs`(center·와와 두 사본을 함께 쓴다, 인자 없이 돌리면 비교만).
 - 사이트맵은 `py -I _gen_sitemap.py`(페이지의 `data-iso` 를 lastmod 로, 이동 안내 페이지는 뺀다 — 이 PC 에서 약 10분). 한 묶음으로 여러 장을 고친 뒤에는 바뀐 주소의 lastmod 줄만 페이지 `data-iso` 로 고쳐도 된다(2026-11-27 에 1,034줄을 그렇게 맞췄다). 어느 쪽이든 끝나면 사이트맵 주소 전부에서 lastmod 와 `data-iso` 가 같은지 본다.
+- **`ask/index.html`(문의 남기기, 2026-12-03)은 `inquiry/index.html` 의 사본이다** — `<form id="consultForm">` 부터 끝까지 글자 그대로 같고, 다른 것은 머리(제목·설명문·`noindex,follow`·canonical)와 폼 위 두 줄, 날짜뿐이다. `/inquiry/` 폼이나 스크립트를 고치는 스크립트를 돌리면 `/ask/` 에도 같은 고침을 하고 두 파일의 `<form id="consultForm"` ~ `<footer` 와 `</footer>` 뒤가 같은지 본다. `_gen_sitemap.py` 는 `ask` 폴더를 건너뛴다(그 줄이 없으면 '시도 폴더' 규칙이 `/ask/` 를 사이트맵에 담는다).
 - 페이지 날짜는 내용이 바뀐 페이지만 올린다(`page-updated` 의 `data-iso`·`최종 업데이트`와 sitemap `lastmod` 가 같은 값).
