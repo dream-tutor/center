@@ -172,7 +172,10 @@ function fixPage(f, rel) {
   const orig = crlf ? raw.replace(/\r\n/g, '\n') : raw;
   if (orig.includes('페이지 이동 안내')) return { skip: 'moved' };
   const parts = rel.split('/');
-  const lvm = orig.match(/"description": "[^"]* 소재 (초등학교|중학교|고등학교)"/);
+  // 2026-12-22 부터 학교 45장(audit_fix_2026-12-22.cjs 의 SCHOOLS)은 JSON-LD 에 소재지 칸이 없다 — 그 장은 학교 이름 끝 글자로 학교급을 본다
+  const LV = { 초: '초등학교', 중: '중학교', 고: '고등학교' };
+  const lvm = orig.match(/"description": "[^"]* 소재 (초등학교|중학교|고등학교)"/)
+    || (/"@type": "School",\s*"name": "[^"]+"\s*\}/.test(orig) && LV[parts[3].slice(-1)] ? [null, LV[parts[3].slice(-1)]] : null);
   if (!lvm) { warns.push(`${rel}: 학교급을 못 찾음 — 건너뜀`); return { skip: 'nolevel' }; }
   const lv = LVNAME[lvm[1]];
 

@@ -105,7 +105,7 @@ for (const r of fs.readdirSync(ROOT)) {
         if (extra.length) {
           // 제목·og:title·h1·설명문·본문 목록에서 그 과목만 뺀다
           h = h.replace(/(<title>|<meta property="og:title" content=")(\S+) ((?:[가-힣]+학원·?)+)( 추천 \| )/g, (m, a, D, list, z) => a + D + ' ' + dropSubjects(list, '·', extra, '학원') + z);
-          h = h.replace(/(<h1>\S+ <span>와와학습코칭센터<\/span><br>)([가-힣·]+)( 학원<\/h1>)/, (m, a, list, z) => a + dropSubjects(list, '·', extra) + z);
+          h = h.replace(/(<h1>(?:\S+ )?\S+ <span>와와학습코칭센터<\/span><br>)([가-힣·]+)( 학원<\/h1>)/, (m, a, list, z) => a + dropSubjects(list, '·', extra) + z);
           h = h.replace(/(<meta (?:name="description"|property="og:description") content="\S+ )([가-힣·]+)( 학원[ ,])/g, (m, a, list, z) => list.split('·').every((x) => SUBJ.includes(x)) ? a + dropSubjects(list, '·', extra) + z : m);
           h = h.replace(/(<meta (?:name="description"|property="og:description") content="\S+ )((?:[가-힣]+학원·?)+)([ ,])/g, (m, a, list, z) => a + dropSubjects(list, '·', extra, '학원') + z);
           what.push(`없는 과목 뺌 ${extra.join('·')}`); note(`② 제목·h1 에서 안 여는 과목 뺌(${extra.join('·')})`);
